@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Simple To-Do List</title>
+    <script>
+        // Array to store tasks
+let tasks = [];
+
+function addTask() {
+
+    let input = document.getElementById("taskInput");
+    let task = input.value;
+
+    // Control structure (prevent empty task)
+    if (task === "") {
+        alert("Please enter a task");
+        return;
+    }
+
+    // Add task to array
+    tasks.push(task);
+
+    // Clear input
+    input.value = "";
+
+    // Display tasks
+    displayTasks();
+}
+
+
+function displayTasks() {
+
+    let list = document.getElementById("taskList");
+
+    // Clear previous list
+    list.innerHTML = "";
+
+    // Loop through array
+    for (let i = 0; i < tasks.length; i++) {
+
+        let li = document.createElement("li");
+
+        // Task text
+        li.innerHTML = tasks[i];
+
+        // Delete button (BONUS)
+        let deleteBtn = document.createElement("button");
+        deleteBtn.innerText = "Delete";
+
+        deleteBtn.onclick = function() {
+            deleteTask(i);
+        };
+
+        li.appendChild(deleteBtn);
+
+        list.appendChild(li);
+    }
+}
+
+
+// Delete function (BONUS)
+function deleteTask(index) {
+    tasks.splice(index, 1);
+    displayTasks();
+}
+    </script>
+    <style>
+        body{
+            font-family: Arial;
+            text-align: center;
+            margin-top: 40px;
+        }
+
+        input{
+            padding: 8px;
+            width: 250px;
+        }
+
+        button{
+            padding: 8px 12px;
+            margin-left: 5px;
+            cursor: pointer;
+        }
+
+        li{
+            margin: 10px;
+            list-style: none;
+        }
+    </style>
+</head>
+<body>
+
+    <h2>Simple To-Do List</h2>
+
+    <!-- Input Field -->
+    <input type="text" id="taskInput" placeholder="Enter a task">
+
+    <!-- Add Button -->
+    <button onclick="addTask()">Add Task</button>
+
+    <!-- Task List -->
+    <ul id="taskList"></ul>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
